@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#102d49">
+    <meta name="description" content="DBM Session 12 · Loading Related Data in EF Core">
+    <title>DBM · Session 12 · Loading Related Data in EF Core</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/codelab.css">
+    <link rel="stylesheet" href="css/session05.css">
+    <link rel="stylesheet" href="css/session06.css">
+    <link rel="stylesheet" href="css/session10.css">
+    <link rel="stylesheet" href="css/relationships.css">
+    <style>
+        #s6-content label.check {
+            display: flex;
+            align-items: flex-start;
+            column-gap: 0;
+            line-height: 1.75;
+        }
+        #s6-content label.check > input[type="checkbox"] {
+            font: inherit;
+            margin: calc((1.75em - 17px) / 2) 0 0;
+            margin-block-start: calc((1lh - 17px) / 2);
+            margin-inline-end: 8px;
+        }
+        #s6-content label.check > span { line-height: inherit; }
+    </style>
+    <script defer src="js/session12.js"></script>
+</head>
+
+<body class="s4 s5 s6 s09 s10">
+    <a class="skip-link" href="#s6-content">Skip to learning content</a>
+    <div class="shell">
+        <button id="s6-scrim" class="scrim mobile-scrim" aria-label="Close navigation" hidden></button>
+        <aside class="sidebar" id="s6-sidebar" aria-label="Lesson navigation">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">▤</span>
+                <div>
+                    <small>TVET INTERACTIVE</small><strong>CODELAB STUDIO</strong>
+                </div>
+                <button class="icon-button close-menu icon-btn" id="s6-close" aria-label="Close navigation">×</button>
+            </div>
+            <div class="course-block">
+                <span class="course-code">DBM · PDB2 · 2026–2027</span>
+                <h2>Database<br>Management</h2>
+                <p>12 / Loading Related Data in EF Core</p>
+                <div class="progress-heading">
+                    <span>Lesson progress</span><strong id="s6-progress-text">0 / 8</strong>
+                </div>
+                <div class="progress-bar" id="s6-progress" role="progressbar" aria-label="Completed lesson steps"
+                    aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+                    <div id="s6-progress-fill"></div>
+                </div>
+            </div>
+            <nav aria-label="Lesson sections">
+                <ol class="step-nav">
+<li><button class="step-link" data-step="0" aria-controls="s6-panel-0" aria-label="Start with Session 11, 10 min"><span class="step-num">01</span><span>Start with Session 11<small>10 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="1" aria-controls="s6-panel-1" aria-label="Seed the practice data, 15 min"><span class="step-num">02</span><span>Seed the practice data<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="2" aria-controls="s6-panel-2" aria-label="Navigation paths, 15 min"><span class="step-num">03</span><span>Navigation paths<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="3" aria-controls="s6-panel-3" aria-label="Eager loading, 23 min"><span class="step-num">04</span><span>Eager loading<small>23 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="4" aria-controls="s6-panel-4" aria-label="Explicit loading, 18 min"><span class="step-num">05</span><span>Explicit loading<small>18 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="5" aria-controls="s6-panel-5" aria-label="Lazy loading and fixup, 15 min"><span class="step-num">06</span><span>Lazy loading and fixup<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="6" aria-controls="s6-panel-6" aria-label="Projection and report, 18 min"><span class="step-num">07</span><span>Projection and report<small>18 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="7" aria-controls="s6-panel-7" aria-label="Evidence and review, 6 min"><span class="step-num">08</span><span>Evidence and review<small>6 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+</ol>
+            </nav>
+            <div class="sidebar-resources"><span>QUICK REFERENCES</span><a href="downloads/START-HERE.md" download>Start here</a><a href="downloads/Loading_Quick_Reference.md" download>Loading quick reference</a><a href="downloads/DB3_Session12_Loading_Related_Data_AR.pdf" download>Arabic explanation (PDF)</a><a href="downloads/Verify-Loading-Data.sql" download>Verify in SQL Server</a><a href="#sources" id="s6-sources-link">Sources and downloads</a><button id="s6-reset" type="button">Reset progress</button><small id="s6-storage-status">Progress saves on this device.</small></div>
+            <div class="sidebar-foot">UNRWA Gaza Training Centre<br>Programming and Database Level 2<br>Eng. Abeer
+                Elaydi</div>
+        </aside>
+        <div class="workspace">
+            <header class="topbar"><button class="icon-button menu-button icon-btn menu-btn" id="s6-menu"
+                    aria-label="Open lesson navigation" aria-controls="s6-sidebar" aria-expanded="false">☰</button>
+                <div class="breadcrumb">DATABASE MANAGEMENT <span>/</span> <b>SESSION 12</b>
+                </div>
+                <div class="top-actions">
+                    <span class="time-pill">◷ 120 MIN</span><button class="icon-button icon-btn" id="s6-theme"
+                        aria-label="Switch to dark theme" aria-pressed="false">◐</button>
+                </div>
+            </header>
+            <main id="s6-content" class="main" tabindex="-1">
+<section class="lesson" id="s6-panel-0" aria-labelledby="s6-title-0"><div class="hero hero-intro"><div class="hero-main"><span class="eyebrow">TVET INTERACTIVE CODELAB STUDIO · SESSION 12</span><h1>Loading related<br><em>data in EF Core</em></h1><p>Choose what to load.<br>See when SQL runs.</p><div class="chips"><span>DBM · PDB2</span><span>EF Core 10</span><span>120 min practice</span></div></div></div><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 01 / 08 · 10 MINUTES</span><h1 id="s6-title-0" tabindex="-1">Start with Session 11</h1></div><div class="card s2-card"><h2>Today’s challenge</h2><p>A catalogue screen needs item names, their categories, shelf details and genres. Some relationships are optional. Some titles have several genre links. Do we retrieve everything, defer a request, or select just a few values?</p>
+<ul><li>Recognize reference, collection and skip navigation properties.</li><li>Prepare initial data using two EF Core seeding approaches.</li><li>Load related entities deliberately with Include, ThenInclude, Reference and Collection.</li><li>Observe relationship fixup, explain lazy loading and N+1, and project a report.</li></ul><figure class="rel-figure"><figcaption>Use the existing Session 11 model; no relationship is rebuilt</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Category</strong><span>Zero or more items</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Item</strong><span>Optional category and detail</span><span>Zero or more genres</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>ItemGenre</strong><span>Links one item to one genre</span><span>Assignment UTC</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Genre</strong><span>Zero or more items</span></div></div></figure></div><div class="card s2-card"><h2>Choose your starting point</h2><div class="s10-paths"><article><strong>Continue Session 11</strong><p>Use your existing solution and database, including completed ItemDetails and ItemGenres migrations.</p></article><article><strong>Fresh isolated checkpoint</strong><p>Complete Session 11 model is prepared, including Genre and ItemGenre. It has no migrations yet and uses a separate practice database.</p><a class="button s2-btn secondary" href="downloads/EF10_Session12_Completed_S11_Checkpoint.zip" download>Download checkpoint</a></article></div>
+<p>Read <a href="downloads/START-HERE.md" download>START-HERE</a>. In PMC select <code>EF10_InventoryDBLibrary</code> as Default project and set <code>EF10_InventoryManager</code> as Startup Project. Keep your connection and real migration history.</p><div class="code-shell"><div class="code-head"><span>PMC · continuing route</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Get-Migration</code></pre></div><details><summary>Isolated checkpoint only: build and initialize</summary><div class="code-shell"><div class="code-head"><span>PMC · fresh database</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Add-Migration InitializeSession11Complete
+Script-Migration -From 0 -To InitializeSession11Complete -Output Baseline.sql
+Update-Database
+Get-Migration</code></pre></div><p>Review Baseline.sql before applying. Never initialize over an existing database with a different migration history. If PMC tools are missing, follow START-HERE.</p></details><p><strong>Continuing route:</strong> download and copy these prepared files into the named projects. Replace only Program.cs and Application.cs in the console project. The checkpoint already includes all three files.</p><div class="button-row"><a class="button s2-btn secondary" href="downloads/Session12_Console_Files.zip" download>Console starter files</a><a class="button s2-btn secondary" href="downloads/Session12SeedData.cs" download>Seed helper (DBLibrary)</a></div><p>Do not copy the seed helper into Migrations. Program.cs intentionally logs executed SQL commands without sensitive parameter values.</p></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev disabled>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="0" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-1" aria-labelledby="s6-title-1" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 02 / 08 · 15 MINUTES</span><h1 id="s6-title-1" tabindex="-1">Seed the practice data</h1></div><div class="card s2-card"><h2>What is data seeding?</h2><p>Seeding prepares initial records for an application or lab. It is different from designing tables. EF Core provides both model-managed data and configurable seeding callbacks.</p><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Technique</th><th>Where defined</th><th>How it runs</th></tr></thead><tbody><tr><td><code>HasData()</code></td><td>OnModelCreating</td><td>EF generates migration <code>InsertData / UpdateData / DeleteData</code> operations. Fixed keys required.</td></tr><tr><td><code>UseSeeding()</code> / <code>UseAsyncSeeding()</code></td><td>DbContextOptions configuration</td><td>Runs during database initialization/migration, including Update-Database even without pending model changes. Can look up rows and use generated IDs.</td></tr></tbody></table></div><p>We will try the first with a single fixed reference row, and use the second for the rich dataset. Do not add both approaches for the same rows.</p></div><div class="card s2-card"><h2>A · Model-managed reference data: HasData</h2><p>In SSMS verify that the reserved demonstration key and name are unused in your training database. Do not proceed if either already belongs to an unrelated row.</p><div class="code-shell"><div class="code-head"><span>SQL · one-time collision check</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>SELECT Id, Name FROM dbo.Categories
+WHERE Id = -120001 OR Name = N&#x27;SeedDemo - Archive&#x27;;</code></pre></div><p>Add this inside the existing <code>OnModelCreating</code> in InventoryDbContext. A fixed negative key is reserved for this small lab example; SQL Server normally generates positive identity keys in our schema. It is not used by the larger practice dataset.</p><div class="code-shell"><div class="code-head"><span>C# · InventoryDbContext.OnModelCreating</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>modelBuilder.Entity&lt;Category&gt;().HasData(
+    new { Id = -120001, Name = &quot;SeedDemo - Archive&quot; });</code></pre></div><div class="code-shell"><div class="code-head"><span>PMC · scaffold and inspect before applying</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Add-Migration AddManagedSeedDemo
+Get-Migration</code></pre></div><p>Inspect the generated Up and Down. Locate the generated <code>migrationBuilder.InsertData</code> and <code>DeleteData</code> operations. EF generated them from the model; we did not hand-write the seed in the migration. A normal add migration only scaffolds code; it does not write the database.</p><div class="code-shell"><div class="code-head"><span>PMC · apply model-managed data</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Update-Database</code></pre></div><p>Repeat the SQL check; the one demo row should now exist. Re-running Update-Database does not apply the same migration twice.</p></div><div class="card s2-card"><h2>B · Populate the actual practice dataset</h2><p>Our existing lab database has generated identity IDs and existing rows. A configurable seed can look up records by stable names and catalog codes, and connect new entities before SaveChanges. SQL Server supplies their IDs.</p><p>Place <a href="downloads/Session12SeedData.cs" download>Session12SeedData.cs</a> directly in EF10_InventoryDBLibrary. The helper supplies both sync and async entry points; read the names and the AddMissing method. It inserts only missing rows/links; it does not overwrite existing scalar values. Running it again can restore missing practice links.</p><p>Inside InventoryDbContext, add this override if one does not already exist. If it exists, merge the two calls into the current override. Keep the SQL Server connection configuration where it already is.</p><div class="code-shell"><div class="code-head"><span>C# · inside InventoryDbContext (outside OnModelCreating)</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+    base.OnConfiguring(optionsBuilder);
+    optionsBuilder
+        .UseSeeding((context, _) =&gt;
+            Session12SeedData.Seed((InventoryDbContext)context))
+        .UseAsyncSeeding((context, _, ct) =&gt;
+            Session12SeedData.SeedAsync((InventoryDbContext)context, ct));
+}</code></pre></div><p>EF Core 10 tooling uses the synchronous callback for PMC. The asynchronous callback is available to async initialization/migration APIs. Neither callback is called merely by running a normal SELECT or creating a DbContext.</p><div class="code-shell"><div class="code-head"><span>PMC · initialize without scaffolding an extra migration</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Update-Database
+Update-Database
+Get-Migration</code></pre></div><p>Build and run the console (Ctrl+F5); select option 1. You should see unchanged practice counts after repeated Update-Database. The demo category has a different prefix and is excluded.</p><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Items</th><th>Categories</th><th>Genres</th><th>Details</th><th>Links</th><th>On sale</th></tr></thead><tbody><tr><td>16</td><td>5</td><td>8</td><td>10</td><td>26</td><td>7</td></tr></tbody></table></div><p><a href="downloads/Practice_Data.md" download>Explore the complete dataset</a> · <a href="downloads/Verify-Loading-Data.sql" download>Read-only verification queries</a></p><div class="s09-predict"><p><strong>Do we need a new migration just to run the configured seeder?</strong></p><div class="button-row"><button type="button" class="button secondary s2-btn" data-correct="false">Yes. A new migration is mandatory.</button><button type="button" class="button secondary s2-btn" data-correct="true">No. Update-Database invokes it.</button></div><p class="s09-feedback" aria-live="polite"></p></div></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="1" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-2" aria-labelledby="s6-title-2" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 03 / 08 · 15 MINUTES</span><h1 id="s6-title-2" tabindex="-1">Navigation paths</h1></div><div class="card s2-card"><h2>A foreign key is not the related object</h2><p>Session 11 gave us references and collections. The foreign key is the stored value. A navigation property is an object or collection in C#. It may exist in the model without being loaded.</p><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Navigation</th><th>Kind</th><th>Direction</th></tr></thead><tbody><tr><td><code>Item.Category</code>, <code>Item.Detail</code></td><td>Reference</td><td>Single related entity or null</td></tr><tr><td><code>Category.Items</code></td><td>Collection</td><td>Zero or more items</td></tr><tr><td><code>Item.ItemGenres</code></td><td>Collection</td><td>Zero or more link objects</td></tr><tr><td><code>ItemGenre.Item</code>, <code>ItemGenre.Genre</code></td><td>Reference</td><td>One parent per link</td></tr><tr><td><code>Genre.ItemGenres</code></td><td>Collection</td><td>Zero or more link objects</td></tr></tbody></table></div><p>Run option 2 in a fresh context. Predict the output for Arrival before running. Its CategoryId is stored and it has three genre links, but the query does not load those entities.</p><div class="code-shell"><div class="code-head"><span>C# · prepared option 2 (essential lines)</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var item = await db.Items
+    .SingleAsync(i =&gt; i.CatalogCode == &quot;S12-F05&quot;);
+Console.WriteLine(item.CategoryId);
+Console.WriteLine(item.Category?.Name);
+Console.WriteLine(db.Entry(item).Reference(i =&gt; i.Category).IsLoaded);
+Console.WriteLine(db.Entry(item).Collection(i =&gt; i.ItemGenres).IsLoaded);</code></pre></div><p>Expected: assigned CategoryId; Category navigation null; collection count zero and IsLoaded false. This does not mean the database has no related rows. Use separate contexts in subsequent experiments.</p></div><div class="card s2-card"><h2>Extend the many-to-many with skip navigations</h2><p>We already have the join entity with a payload. Add direct access to the principal entities without removing it. Both paths use the same database schema.</p><figure class="rel-figure"><figcaption>Existing path: use link data as well as genre names</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Item</strong><span>Item.ItemGenres (collection)</span></div><div class="rel-edge"><span>→</span></div><div class="rel-node"><strong>ItemGenre</strong><span>Item + Genre (references)</span></div><div class="rel-edge"><span>→</span></div><div class="rel-node"><strong>Genre</strong><span>Genre.ItemGenres (collection)</span></div></div></figure><figure class="rel-figure"><figcaption>Additional path: use the direct collections</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Item</strong><span>Item.Genres (collection)</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Genre</strong><span>Genre.Items (collection)</span></div></div></figure><div class="code-shell"><div class="code-head"><span>C# · add properties to existing classes</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>// Item.cs
+public ICollection&lt;Genre&gt; Genres { get; set; } = [];
+
+// Genre.cs
+public ICollection&lt;Item&gt; Items { get; set; } = [];</code></pre></div><p>In OnModelCreating keep the Genre unique index. Replace the existing ItemGenre mapping block with this mapping. Choose either start direction; do not apply both separately.</p><div class="code-shell"><div class="code-head"><span>C# · start from Item</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>modelBuilder.Entity&lt;Item&gt;()
+    .HasMany(i =&gt; i.Genres)
+    .WithMany(g =&gt; g.Items)
+    .UsingEntity&lt;ItemGenre&gt;(
+        genreSide =&gt; genreSide.HasOne(link =&gt; link.Genre)
+            .WithMany(g =&gt; g.ItemGenres)
+            .HasForeignKey(link =&gt; link.GenreId)
+            .OnDelete(DeleteBehavior.Cascade),
+        itemSide =&gt; itemSide.HasOne(link =&gt; link.Item)
+            .WithMany(i =&gt; i.ItemGenres)
+            .HasForeignKey(link =&gt; link.ItemId)
+            .OnDelete(DeleteBehavior.Cascade),
+        join =&gt;
+        {
+            join.HasKey(x =&gt; new { x.ItemId, x.GenreId });
+            join.Property(x =&gt; x.AssignedAtUtc)
+                .HasDefaultValueSql(&quot;SYSUTCDATETIME()&quot;);
+        });</code></pre></div><details><summary>Alternative: start from Genre (same relationship)</summary><div class="code-shell"><div class="code-head"><span>C# · inverse configuration</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>modelBuilder.Entity&lt;Genre&gt;()
+    .HasMany(g =&gt; g.Items)
+    .WithMany(i =&gt; i.Genres)
+    .UsingEntity&lt;ItemGenre&gt;(
+        itemSide =&gt; itemSide.HasOne(link =&gt; link.Item)
+            .WithMany(i =&gt; i.ItemGenres)
+            .HasForeignKey(link =&gt; link.ItemId)
+            .OnDelete(DeleteBehavior.Cascade),
+        genreSide =&gt; genreSide.HasOne(link =&gt; link.Genre)
+            .WithMany(g =&gt; g.ItemGenres)
+            .HasForeignKey(link =&gt; link.GenreId)
+            .OnDelete(DeleteBehavior.Cascade),
+        join =&gt;
+        {
+            join.HasKey(x =&gt; new { x.ItemId, x.GenreId });
+            join.Property(x =&gt; x.AssignedAtUtc)
+                .HasDefaultValueSql(&quot;SYSUTCDATETIME()&quot;);
+        });</code></pre></div><p>First lambda configures the target of HasMany; second the starting entity; third the join itself.</p></details><p>Build. The same tables, FKs, composite key and default value should remain. If checking the model creates an empty migration, it may just capture model metadata; do not apply unexpected new join tables or FKs. Keep the HasData configuration.</p><div class="code-shell"><div class="code-head"><span>PMC · review any model/snapshot difference</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Add-Migration AddSkipNavigations
+Script-Migration -From AddManagedSeedDemo -To AddSkipNavigations -Output SkipNavigations.sql</code></pre></div><p>Review generated Up/Down and script. If there are no unexpected physical schema changes, apply the migration using Update-Database; keep the model and snapshot in sync. If a new join table or FK appears, remove the unapplied migration and correct the mapping. The seeder may run again.</p></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="2" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-3" aria-labelledby="s6-title-3" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 04 / 08 · 23 MINUTES</span><h1 id="s6-title-3" tabindex="-1">Eager loading</h1></div><div class="card s2-card"><h2>Eager loading: know what you need first</h2><p>A screen needs Arrival and its category immediately. Add <code>Include</code> before the query is executed. Include works with references and collections.</p><div class="code-shell"><div class="code-head"><span>C# · same Arrival experiment</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var query = db.Items
+    .Include(i =&gt; i.Category)
+    .Where(i =&gt; i.CatalogCode == &quot;S12-F05&quot;);
+Console.WriteLine(query.ToQueryString());
+
+var item = await query.SingleAsync();
+Console.WriteLine(item.Category?.Name); // S12 - Films</code></pre></div><figure class="rel-figure"><figcaption>Query execution timeline</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Build query</strong><span>No SQL yet</span></div><div class="rel-edge"><span>→</span></div><div class="rel-node"><strong>Execute</strong><span>Usually one SQL command here</span></div><div class="rel-edge"><span>→</span></div><div class="rel-node"><strong>Read Category</strong><span>Already loaded; no extra query</span></div></div></figure><p>ToQueryString shows the query shape; actual command logs show execution. Multiple includes and split queries can change the command count.</p><div class="s09-predict"><p><strong>Does Include execute SQL immediately?</strong></p><div class="button-row"><button type="button" class="button secondary s2-btn" data-correct="false">Yes: each Include sends a SELECT.</button><button type="button" class="button secondary s2-btn" data-correct="true">No: execution is deferred.</button></div><p class="s09-feedback" aria-live="polite"></p></div></div><div class="card s2-card"><h2>Option 3 · reference navigations and optional data</h2><p>Replace the whole EagerAsync TODO method. Compare the generated SQL to a LEFT JOIN and check that items with no category or shelf details are retained.</p><div class="code-shell"><div class="code-head"><span>C# · Application.cs</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>private async Task EagerAsync()
+{
+    await using var db = await factory.CreateDbContextAsync();
+    var query = db.Items.AsNoTracking()
+        .Where(i =&gt; i.CatalogCode.StartsWith(&quot;S12-&quot;))
+        .Include(i =&gt; i.Category)
+        .Include(i =&gt; i.Detail)
+        .OrderBy(i =&gt; i.CatalogCode);
+
+    Console.WriteLine(query.ToQueryString());
+    foreach (var i in await query.ToListAsync())
+        Console.WriteLine($&quot;{i.CatalogCode} | {i.Name} | &quot;
+            + $&quot;{i.Category?.Name ?? &quot;(no category)&quot;} | &quot;
+            + $&quot;{i.Detail?.ShelfLocation ?? &quot;(no shelf)&quot;}&quot;);
+}</code></pre></div><p>Run option 3. Arrival has Films and F-A3. Moon has Films but no shelf; Mystery Donation has neither. Explain why two Include calls still do not necessarily send two separate requests.</p><details><summary>Reverse direction: collection navigation</summary><div class="code-shell"><div class="code-head"><span>Independent mini experiment</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var categories = await db.Categories.AsNoTracking()
+    .Where(c =&gt; c.Name.StartsWith(&quot;S12 - &quot;))
+    .Include(c =&gt; c.Items)
+    .ToListAsync();
+foreach (var category in categories)
+    Console.WriteLine($&quot;{category.Name} | {category.Items.Count}&quot;);</code></pre></div><p>Expected S12 - Films = 6, S12 - Unused category = 0 (unmodified practice data). Try the snippet in a separate context/method.</p></details></div><div class="card s2-card"><h2>Option 4 · include a collection, then its reference</h2><p>We have one item and three ItemGenre links for Arrival. Include loads the links; ThenInclude follows the Genre reference on each link. Alternatively the new skip navigation gives the collection of Genres directly.</p><figure class="rel-figure"><figcaption>Two hops</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Item</strong><span>S12-F05</span></div><div class="rel-edge"><span>Include →</span></div><div class="rel-node"><strong>ItemGenres</strong><span>3 links; AssignedAtUtc</span></div><div class="rel-edge"><span>ThenInclude →</span></div><div class="rel-node"><strong>Genre</strong><span>Science Fiction, Drama, Mystery</span></div></div></figure><div class="code-shell"><div class="code-head"><span>C# · Application.cs, complete option 4</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>private async Task GenrePathsAsync()
+{
+    await using (var db = await factory.CreateDbContextAsync())
+    {
+        var query = db.Items.AsNoTracking()
+            .Where(i =&gt; i.CatalogCode.StartsWith(&quot;S12-&quot;))
+            .Include(i =&gt; i.ItemGenres)
+                .ThenInclude(link =&gt; link.Genre);
+        Console.WriteLine(query.ToQueryString());
+        foreach (var i in await query.OrderBy(i =&gt; i.CatalogCode).ToListAsync())
+        {
+            Console.WriteLine(i.CatalogCode);
+            if (i.ItemGenres.Count == 0) Console.WriteLine(&quot;  (no genres)&quot;);
+            foreach (var link in i.ItemGenres.OrderBy(x =&gt; x.Genre.Name))
+                Console.WriteLine($&quot;  {link.Genre.Name} | {link.AssignedAtUtc:yyyy-MM-dd}&quot;);
+        }
+    }
+    await using (var db = await factory.CreateDbContextAsync())
+    {
+        var query = db.Items.AsNoTracking()
+            .Where(i =&gt; i.CatalogCode.StartsWith(&quot;S12-&quot;))
+            .Include(i =&gt; i.Genres);
+        Console.WriteLine(query.ToQueryString());
+        foreach (var i in await query.OrderBy(i =&gt; i.CatalogCode).ToListAsync())
+            Console.WriteLine($&quot;{i.CatalogCode} | {string.Join(&quot;, &quot;, i.Genres.Select(g =&gt; g.Name).OrderBy(n =&gt; n))}&quot;);
+    }
+}</code></pre></div><p>Compare SQL and results in both fresh contexts. Which route provides the association timestamp? See Moon and Mystery Donation without genres. Try starting from Genre and loading Items as the inverse skip navigation.</p></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="3" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-4" aria-labelledby="s6-title-4" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 05 / 08 · 18 MINUTES</span><h1 id="s6-title-4" tabindex="-1">Explicit loading</h1></div><div class="card s2-card"><h2>Explicit loading: decide later</h2><p>Suppose the user opens Arrival first and then chooses to see its category. The first query reads the item; the next request explicitly loads a single navigation.</p><figure class="rel-figure"><figcaption>Two requests, at different points</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Query 1</strong><span>SELECT item</span></div><div class="rel-edge"><span>→</span></div><div class="rel-node"><strong>Item</strong><span>CategoryId present; Category not loaded</span></div><div class="rel-edge"><span>LoadAsync →</span></div><div class="rel-node"><strong>Query 2</strong><span>SELECT related category</span></div></div></figure><div class="code-shell"><div class="code-head"><span>C# · reference navigation</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var item = await db.Items
+    .SingleAsync(i =&gt; i.CatalogCode == &quot;S12-F05&quot;);
+var reference = db.Entry(item).Reference(i =&gt; i.Category);
+Console.WriteLine(reference.IsLoaded);
+await reference.LoadAsync();
+Console.WriteLine(item.Category?.Name);</code></pre></div><p>Explicit loading uses <code>Reference</code> for a single navigation and <code>Collection</code> for a collection—even a many-to-many skip navigation is a collection. Use a tracking context for these exercises.</p></div><div class="card s2-card"><h2>Option 5 · inspect before and after</h2><p>Complete ExplicitAsync. Compare Category and ItemGenres before and after loading. The direct collection works after Step 03. Run the last query in another fresh context if you want a clean SQL comparison.</p><div class="code-shell"><div class="code-head"><span>C# · Application.cs</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>private async Task ExplicitAsync()
+{
+    await using var db = await factory.CreateDbContextAsync();
+    var item = await db.Items.SingleAsync(i =&gt; i.CatalogCode == ArrivalCode);
+
+    var category = db.Entry(item).Reference(i =&gt; i.Category);
+    var links = db.Entry(item).Collection(i =&gt; i.ItemGenres);
+
+    Console.WriteLine($&quot;Before: category={category.IsLoaded}, links={links.IsLoaded}&quot;);
+    await category.LoadAsync();
+    await links.LoadAsync();
+    Console.WriteLine($&quot;After: {item.Category?.Name} | {item.ItemGenres.Count} links&quot;);
+
+    var genres = db.Entry(item).Collection(i =&gt; i.Genres);
+    await genres.LoadAsync();
+    Console.WriteLine(string.Join(&quot;, &quot;, item.Genres.Select(g =&gt; g.Name)));
+}</code></pre></div><p>Expected: category S12 - Films and three links. Loading ItemGenres alone does not guarantee Genre references are loaded in the absence of fixup. Inspect actual SQL logs; earlier tracked objects may affect which navigations are populated.</p><details><summary>Advanced: filter or load two levels through a collection query</summary><div class="code-shell"><div class="code-head"><span>C# · fresh tracking context</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var item = await db.Items
+    .SingleAsync(i =&gt; i.CatalogCode == &quot;S12-F05&quot;);
+var links = db.Entry(item).Collection(i =&gt; i.ItemGenres);
+await links.Query().Include(link =&gt; link.Genre).LoadAsync();
+int count = await links.Query().CountAsync();</code></pre></div><p>Query returns an IQueryable for the relationship. Loading through Query uses tracked fixup; IsLoaded need not indicate that the full collection was loaded. CountAsync can count in the database without materializing every row.</p></details><div class="s09-predict"><p><strong>Which operation loads the optional Detail of an Item?</strong></p><div class="button-row"><button type="button" class="button secondary s2-btn" data-correct="false">Collection(i => i.Detail).LoadAsync()</button><button type="button" class="button secondary s2-btn" data-correct="true">Reference(i => i.Detail).LoadAsync()</button></div><p class="s09-feedback" aria-live="polite"></p></div></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="4" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-5" aria-labelledby="s6-title-5" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 06 / 08 · 15 MINUTES</span><h1 id="s6-title-5" tabindex="-1">Lazy loading and fixup</h1></div><div class="card s2-card"><h2>Lazy loading: access triggers the load</h2><p>Use the same Arrival example. If lazy loading were configured, reading <code>item.Category</code> for the first time could retrieve the related object automatically. Reading just <code>item.CategoryId</code> does not load the object. Accessing the already loaded reference again does not normally fetch it again.</p><figure class="rel-figure"><figcaption>Two requests, but the second is automatic</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Query 1</strong><span>SELECT item</span></div><div class="rel-edge"><span>→</span></div><div class="rel-node"><strong>Item</strong><span>CategoryId only</span></div><div class="rel-edge"><span>Read Category →</span></div><div class="rel-node"><strong>Query 2</strong><span>Automatically load related object</span></div></div></figure><div class="code-shell"><div class="code-head"><span>C# · conceptual only; lazy loading must be enabled first</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var item = await db.Items
+    .SingleAsync(i =&gt; i.CatalogCode == &quot;S12-F05&quot;);
+Console.WriteLine(item.CategoryId); // foreign key; no load
+Console.WriteLine(item.Category?.Name); // may trigger SELECT
+Console.WriteLine(item.Category?.Name); // already loaded</code></pre></div><p>One approach: the matching <code>Microsoft.EntityFrameworkCore.Proxies</code> package, <code>UseLazyLoadingProxies()</code>, and overridable virtual navigation properties on inheritable classes. We do not enable it in the required lab, so the earlier experiments remain predictable.</p><div class="code-shell"><div class="code-head"><span>C# · conceptual N+1 example</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var categories = await db.Categories
+    .Where(c =&gt; c.Name.StartsWith(&quot;S12 - &quot;))
+    .ToListAsync();
+foreach (var category in categories)
+    Console.WriteLine($&quot;{category.Name}: {category.Items.Count}&quot;);</code></pre></div><figure class="rel-figure"><figcaption>With lazy loading enabled and a fresh context</figcaption><div class="rel-diagram"><div class="rel-node"><strong>1 command</strong><span>Load 5 categories</span></div><div class="rel-edge"><span>+</span></div><div class="rel-node"><strong>Up to 5 commands</strong><span>One collection access per category</span></div><div class="rel-edge"><span>=</span></div><div class="rel-node"><strong>Up to 6</strong><span>SQL command requests</span></div></div></figure><p>Choose eager loading or projection if you already know every category needs its items/count. Actual command counts depend on previously loaded data and configuration.</p></div><div class="card s2-card"><h2>Option 6 · distinguish fixup from loading</h2><p>With lazy loading disabled, run the prepared fixup option. This is the one deliberate experiment using the same tracking context: first query Films, then Arrival.</p><div class="code-shell"><div class="code-head"><span>C# · prepared core</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var category = await db.Categories.SingleAsync(c =&gt; c.Name == Films);
+var item = await db.Items.SingleAsync(i =&gt; i.CatalogCode == ArrivalCode);
+var entry = db.Entry(category).Collection(c =&gt; c.Items);
+Console.WriteLine(category.Items.Count); // 1 via fixup
+Console.WriteLine(entry.IsLoaded);      // False
+await entry.LoadAsync();
+Console.WriteLine(category.Items.Count); // 6</code></pre></div><p>Fixup connects already-tracked objects using FK values. It does not run its own query. The count 1 is not the full database collection; LoadAsync requests all six items. That is why a populated collection is not proof of complete loading.</p><div class="s09-predict"><p><strong>Does Relationship Fixup itself retrieve additional rows?</strong></p><div class="button-row"><button type="button" class="button secondary s2-btn" data-correct="false">Yes, it automatically retrieves all related rows.</button><button type="button" class="button secondary s2-btn" data-correct="true">No, it connects already tracked objects.</button></div><p class="s09-feedback" aria-live="polite"></p></div></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="5" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-6" aria-labelledby="s6-title-6" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 07 / 08 · 18 MINUTES</span><h1 id="s6-title-6" tabindex="-1">Projection and report</h1></div><div class="card s2-card"><h2>Projection: select the values you need</h2><p>If a screen only needs counts or names, avoid materializing a complete graph just for those values. LINQ navigations can appear inside a query translated to SQL without Include.</p><div class="code-shell"><div class="code-head"><span>C# · guided category summary</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>var query = db.Categories.AsNoTracking()
+    .Where(c =&gt; c.Name.StartsWith(&quot;S12 - &quot;))
+    .Select(c =&gt; new
+    {
+        c.Name,
+        ItemCount = c.Items.Count(i =&gt; i.CatalogCode.StartsWith(&quot;S12-&quot;)),
+        OnSale = c.Items.Count(i =&gt; i.CatalogCode.StartsWith(&quot;S12-&quot;) &amp;&amp; i.IsOnSale)
+    })
+    .OrderByDescending(c =&gt; c.ItemCount);
+
+Console.WriteLine(query.ToQueryString());
+var rows = await query.ToListAsync();</code></pre></div><p>Explain why the unused category remains and why no Include is required. Run the snippet in a separate method/context if needed.</p><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Need</th><th>Good starting choice</th></tr></thead><tbody><tr><td>Screen needs the graph initially</td><td>Eager</td></tr><tr><td>User chooses one item then views details</td><td>Explicit</td></tr><tr><td>Automatic access (if configured)</td><td>Lazy; watch hidden requests</td></tr><tr><td>Only counts or selected fields</td><td>Projection</td></tr></tbody></table></div></div><div class="card s2-card"><h2>Option 7 · independent genre coverage report</h2><p>The catalogue manager wants a report across the practice genres. Implement ReportAsync using projection, not a loop that requests data for each genre.</p><ol><li>Show one row per S12 genre: name, total linked S12 items, and number on sale.</li><li>Order by total count descending, then name. Include the unused genre, which has count zero.</li><li>List S12 titles without genre links separately. Distinguish the item with a category but no genre from an item with neither.</li><li>Show generated SQL for both result sets. Verify on the seed dataset; explain why summing genre counts can exceed the number of distinct items.</li></ol><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Acceptance check</th><th>Expected before changes</th></tr></thead><tbody><tr><td>Unused genre</td><td>0</td></tr><tr><td>Science Fiction</td><td>6 linked items</td></tr><tr><td>No genre titles</td><td>S12-F06 and S12-U01</td></tr><tr><td>Total practice associations</td><td>26 links; item count is 16</td></tr></tbody></table></div><p>Try the report using the explicit join navigations first, then explain how the skip navigation could shorten the query. Do not call Include simply to get counts. Do not delete or rebuild the schema.</p><p>Use <a href="downloads/Practice_Data.md" download>the practice data sheet</a> to verify the results.</p></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="6" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
+<section class="lesson" id="s6-panel-7" aria-labelledby="s6-title-7" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 08 / 08 · 6 MINUTES</span><h1 id="s6-title-7" tabindex="-1">Evidence and review</h1></div><div class="card s2-card"><h2>Evidence and reflection</h2><p>Submit your complete solution with the new migrations and source. Exclude bin, obj and .vs. Include screenshots of these experiments.</p><label class="check"><input type="checkbox" data-save="seed"><span>HasData generated InsertData; rich seed count is stable on the second Update-Database.</span></label><label class="check"><input type="checkbox" data-save="baseline"><span>Foreign key present but unloaded navigation shown in Option 2.</span></label><label class="check"><input type="checkbox" data-save="eager"><span>Eager SQL, optional relations and both genre navigation paths.</span></label><label class="check"><input type="checkbox" data-save="explicit"><span>Before/after explicit loading and actual SQL.</span></label><label class="check"><input type="checkbox" data-save="fixup"><span>Fixup count 1 and complete collection count 6.</span></label><label class="check"><input type="checkbox" data-save="report"><span>Independent genre report with zero-count genre and no-genre titles.</span></label><p>Discuss: why might loading a navigation make sense for a detail screen, but projection make more sense for a dashboard?</p></div><div class="card s2-card" id="sources"><h2>References and downloads</h2><ul>
+<li><a href="https://learn.microsoft.com/ef/core/modeling/data-seeding" target="_blank" rel="noopener">Microsoft Learn · Data Seeding</a></li>
+<li><a href="https://learn.microsoft.com/ef/core/modeling/relationships/many-to-many" target="_blank" rel="noopener">Many-to-many / skip navigations</a></li>
+<li><a href="https://learn.microsoft.com/ef/core/querying/related-data" target="_blank" rel="noopener">Loading related data</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/eager" target="_blank" rel="noopener">Eager</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/explicit" target="_blank" rel="noopener">Explicit</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/lazy" target="_blank" rel="noopener">Lazy</a></li>
+<li><a href="https://learn.microsoft.com/ef/core/performance/efficient-querying" target="_blank" rel="noopener">Efficient querying</a></li>
+<li>Gorman, <em>Practical Entity Framework Core 10</em>, Activity 5-1 (relationship mapping) and Activity 6-1 (related queries); <a href="https://github.com/Apress/Practical-Entity-Framework-Core-10" target="_blank" rel="noopener">example repository</a>.</li>
+<li><a href="downloads/START-HERE.md" download>Start here</a> · <a href="downloads/Loading_Quick_Reference.md" download>Quick reference</a> · <a href="downloads/evidence.md" download>Evidence checklist</a> · <a href="downloads/DB3_Session12_Loading_Related_Data_AR.pdf" download>Arabic reference PDF</a></li>
+</ul></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="7" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next disabled>Next</button></div></footer></section>
+<p class="page-foot">TVET Interactive Codelab Studio · Database Management · Session 12</p>
+            </main>
+        </div>
+    </div>
+    <div class="toast" id="s6-toast" role="status"></div>
+    <dialog id="s6-reset-dialog" aria-labelledby="s6-reset-title">
+        <h2 id="s6-reset-title">Reset Session 12?</h2>
+        <p>This clears only this session’s saved browser progress and notes. It never changes SQL Server.</p>
+        <div class="button-row">
+            <button class="button s2-btn primary" id="s6-confirm-reset" type="button">Reset Session 12</button><button
+                class="button secondary s2-btn" id="s6-cancel-reset" type="button">Keep my progress</button>
+        </div>
+    </dialog><noscript>
+        <p class="noscript">Enable JavaScript to navigate the codelab. The starter and references are available in the
+            downloads folder.</p>
+    </noscript>
+</body>
+
+</html>

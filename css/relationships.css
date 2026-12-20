@@ -1,0 +1,59 @@
+.rel-figure {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.rel-figure figcaption {
+    margin-bottom: 0.75rem;
+    color: var(--text);
+    font-weight: 750;
+}
+
+.rel-diagram {
+    display: flex;
+    align-items: stretch;
+    gap: 0.55rem;
+}
+
+.rel-node {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.rel-node span {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.rel-edge {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+    text-align: center;
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+
+.rel-edge span:first-child { font-weight: 800; }
+.rel-figure .rel-aside { margin: 0.75rem 0 0; }
+.s10 .lesson details[dir="rtl"] p { text-align: right; }
+
+@media (max-width: 750px) {
+    .rel-diagram { flex-direction: column; }
+    .rel-edge { padding: 0.12rem 0; }
+}
