@@ -7,3 +7,5 @@
 - Explain N+1 and a strategy to avoid extra requests.
 - Option 7: all genres including unused category of genre, counts, no-genre titles and SQL.
 - Submit full solution excluding bin/obj/.vs and evidence screenshots.
+
+Optional Manage Associations extension (options 8 and 9): show SQL INSERT and DELETE for the explicit and skip-navigation paths; show the generated AssignedAtUtc, Link still exists=False and both parent checks=True. Show duplicate and missing-parent guards, and compare option 1 counts before and after rollback. On the unchanged seed data, 26 links remain.

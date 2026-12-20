@@ -19,3 +19,5 @@ Review the script, then:
     Get-Migration
 This baseline is only for a fresh isolated database; continuing students keep existing migrations. The prepared seed helper and Console files are already in the checkpoint. Complete Step 02 onward.
 In either path, Program.cs logs executed SQL commands. Build and run Ctrl+F5. Keep lazy loading disabled during the normal lab.
+
+Optional extension (15 minutes): after options 1–7 and Step 03, implement ManageAssociationAsync for options 8–9. The experiment uses a guarded rollback transaction; keep the original count. If you already completed the previous starter, add only the new menu entries/cases/using/catch and method rather than replacing your working Application.cs.

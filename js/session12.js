@@ -4,6 +4,8 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const panels = $$('.lesson');
   const n = panels.length;
+  const coreN = panels.filter(p => p.dataset.optional !== "true").length;
+  const sourceIndex = panels.findIndex(p => p.contains($("#sources")));
   // Session 12 has independent local progress.
   const KEY = 'dbm-session12-loading-progress-v1';
   const THEME = 'dbm-session12-relations-current-theme-v1';
@@ -38,11 +40,14 @@
     $$('[data-complete]').forEach(el=>{
       const done=state.completed.includes(Number(el.dataset.complete));
       el.setAttribute('aria-pressed',String(done));
-      el.textContent=done?'✓ Step complete':'✓ Mark step complete';
+      const optional=panels[Number(el.dataset.complete)].dataset.optional === 'true';
+      el.textContent=optional ? (done?'✓ Extension complete':'✓ Mark extension complete') : (done?'✓ Step complete':'✓ Mark step complete');
     });
-    $('#s6-progress-text').textContent=state.completed.length+' / '+n;
-    $('#s6-progress').setAttribute('aria-valuenow',String(state.completed.length));
-    $('#s6-progress-fill').style.width=(100*state.completed.length/n)+'%';
+    const coreDone = state.completed.filter(i=>panels[i].dataset.optional !== 'true').length;
+    $('#s6-progress-text').textContent=coreDone+' / '+coreN;
+    $('#s6-progress').setAttribute('aria-valuemax',String(coreN));
+    $('#s6-progress').setAttribute('aria-valuenow',String(coreDone));
+    $('#s6-progress-fill').style.width=(100*coreDone/coreN)+'%';
   };
   const show = (index, updateHash=true, focus=true) => {
     current=Math.max(0,Math.min(n-1,index)); panels.forEach((p,i)=>p.hidden=i!==current);
@@ -84,13 +89,13 @@
     try{localStorage.setItem(THEME,next);}catch{}
   });
   const applyHash = () => {
-    if(location.hash==='#sources'){show(n-1,false,false);requestAnimationFrame(()=>$('#sources').scrollIntoView());return;}
+    if(location.hash==='#sources'){show(sourceIndex,false,false);requestAnimationFrame(()=>$('#sources').scrollIntoView());return;}
     const match=location.hash.match(/^#step-(\d{1,2})$/);
     if(match&&Number(match[1])>=1&&Number(match[1])<=n)show(Number(match[1])-1,false,false);
     else show(0,false,false);
   };
   window.addEventListener('hashchange',applyHash);
-  $('#s6-sources-link').addEventListener('click',e=>{e.preventDefault();show(n-1);requestAnimationFrame(()=>$('#sources').scrollIntoView({block:'start'}));});
+  $('#s6-sources-link').addEventListener('click',e=>{e.preventDefault();show(sourceIndex);requestAnimationFrame(()=>$('#sources').scrollIntoView({block:'start'}));});
   $$('[data-save]').forEach(el=>{
     const key=el.dataset.save;
     if(Object.prototype.hasOwnProperty.call(state.values,key)){

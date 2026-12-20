@@ -48,9 +48,9 @@
                 <h2>Database<br>Management</h2>
                 <p>12 / Loading Related Data in EF Core</p>
                 <div class="progress-heading">
-                    <span>Lesson progress</span><strong id="s6-progress-text">0 / 8</strong>
+                    <span>Core progress</span><strong id="s6-progress-text">0 / 8</strong>
                 </div>
-                <div class="progress-bar" id="s6-progress" role="progressbar" aria-label="Completed lesson steps"
+                <div class="progress-bar" id="s6-progress" role="progressbar" aria-label="Completed core lesson steps"
                     aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
                     <div id="s6-progress-fill"></div>
                 </div>
@@ -65,6 +65,7 @@
 <li><button class="step-link" data-step="5" aria-controls="s6-panel-5" aria-label="Lazy loading and fixup, 15 min"><span class="step-num">06</span><span>Lazy loading and fixup<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
 <li><button class="step-link" data-step="6" aria-controls="s6-panel-6" aria-label="Projection and report, 18 min"><span class="step-num">07</span><span>Projection and report<small>18 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
 <li><button class="step-link" data-step="7" aria-controls="s6-panel-7" aria-label="Evidence and review, 6 min"><span class="step-num">08</span><span>Evidence and review<small>6 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="8" aria-controls="s6-panel-8" aria-label="Manage associations, optional extension, 15 min"><span class="step-num">09</span><span>Manage associations<small>Optional · 15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
 </ol>
             </nav>
             <div class="sidebar-resources"><span>QUICK REFERENCES</span><a href="downloads/START-HERE.md" download>Start here</a><a href="downloads/Loading_Quick_Reference.md" download>Loading quick reference</a><a href="downloads/DB3_Session12_Loading_Related_Data_AR.pdf" download>Arabic explanation (PDF)</a><a href="downloads/Verify-Loading-Data.sql" download>Verify in SQL Server</a><a href="#sources" id="s6-sources-link">Sources and downloads</a><button id="s6-reset" type="button">Reset progress</button><small id="s6-storage-status">Progress saves on this device.</small></div>
@@ -77,13 +78,13 @@
                 <div class="breadcrumb">DATABASE MANAGEMENT <span>/</span> <b>SESSION 12</b>
                 </div>
                 <div class="top-actions">
-                    <span class="time-pill">◷ 120 MIN</span><button class="icon-button icon-btn" id="s6-theme"
+                    <span class="time-pill" title="120-minute lesson and optional 15-minute extension">◷ 120 + 15 MIN</span><button class="icon-button icon-btn" id="s6-theme"
                         aria-label="Switch to dark theme" aria-pressed="false">◐</button>
                 </div>
             </header>
             <main id="s6-content" class="main" tabindex="-1">
-<section class="lesson" id="s6-panel-0" aria-labelledby="s6-title-0"><div class="hero hero-intro"><div class="hero-main"><span class="eyebrow">TVET INTERACTIVE CODELAB STUDIO · SESSION 12</span><h1>Loading related<br><em>data in EF Core</em></h1><p>Choose what to load.<br>See when SQL runs.</p><div class="chips"><span>DBM · PDB2</span><span>EF Core 10</span><span>120 min practice</span></div></div></div><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 01 / 08 · 10 MINUTES</span><h1 id="s6-title-0" tabindex="-1">Start with Session 11</h1></div><div class="card s2-card"><h2>Today’s challenge</h2><p>A catalogue screen needs item names, their categories, shelf details and genres. Some relationships are optional. Some titles have several genre links. Do we retrieve everything, defer a request, or select just a few values?</p>
-<ul><li>Recognize reference, collection and skip navigation properties.</li><li>Prepare initial data using two EF Core seeding approaches.</li><li>Load related entities deliberately with Include, ThenInclude, Reference and Collection.</li><li>Observe relationship fixup, explain lazy loading and N+1, and project a report.</li></ul><figure class="rel-figure"><figcaption>Use the existing Session 11 model; no relationship is rebuilt</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Category</strong><span>Zero or more items</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Item</strong><span>Optional category and detail</span><span>Zero or more genres</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>ItemGenre</strong><span>Links one item to one genre</span><span>Assignment UTC</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Genre</strong><span>Zero or more items</span></div></div></figure></div><div class="card s2-card"><h2>Choose your starting point</h2><div class="s10-paths"><article><strong>Continue Session 11</strong><p>Use your existing solution and database, including completed ItemDetails and ItemGenres migrations.</p></article><article><strong>Fresh isolated checkpoint</strong><p>Complete Session 11 model is prepared, including Genre and ItemGenre. It has no migrations yet and uses a separate practice database.</p><a class="button s2-btn secondary" href="downloads/EF10_Session12_Completed_S11_Checkpoint.zip" download>Download checkpoint</a></article></div>
+<section class="lesson" id="s6-panel-0" aria-labelledby="s6-title-0"><div class="hero hero-intro"><div class="hero-main"><span class="eyebrow">TVET INTERACTIVE CODELAB STUDIO · SESSION 12</span><h1>Loading related<br><em>data in EF Core</em></h1><p>Choose what to load.<br>See when SQL runs.</p><div class="chips"><span>DBM · PDB2</span><span>EF Core 10</span><span>120 min core + 15 min extension</span></div></div></div><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 01 / 08 · 10 MINUTES</span><h1 id="s6-title-0" tabindex="-1">Start with Session 11</h1></div><div class="card s2-card"><h2>Today’s challenge</h2><p>A catalogue screen needs item names, their categories, shelf details and genres. Some relationships are optional. Some titles have several genre links. Do we retrieve everything, defer a request, or select just a few values?</p>
+<ul><li>Recognize reference, collection and skip navigation properties.</li><li>Prepare initial data using two EF Core seeding approaches.</li><li>Load related entities deliberately with Include, ThenInclude, Reference and Collection.</li><li>Observe relationship fixup, explain lazy loading and N+1, and project a report.</li><li>Optional: change associations using both join and skip navigation paths without removing either endpoint.</li></ul><figure class="rel-figure"><figcaption>Use the existing Session 11 model; no relationship is rebuilt</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Category</strong><span>Zero or more items</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Item</strong><span>Optional category and detail</span><span>Zero or more genres</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>ItemGenre</strong><span>Links one item to one genre</span><span>Assignment UTC</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Genre</strong><span>Zero or more items</span></div></div></figure></div><div class="card s2-card"><h2>Choose your starting point</h2><div class="s10-paths"><article><strong>Continue Session 11</strong><p>Use your existing solution and database, including completed ItemDetails and ItemGenres migrations.</p></article><article><strong>Fresh isolated checkpoint</strong><p>Complete Session 11 model is prepared, including Genre and ItemGenre. It has no migrations yet and uses a separate practice database.</p><a class="button s2-btn secondary" href="downloads/EF10_Session12_Completed_S11_Checkpoint.zip" download>Download checkpoint</a></article></div>
 <p>Read <a href="downloads/START-HERE.md" download>START-HERE</a>. In PMC select <code>EF10_InventoryDBLibrary</code> as Default project and set <code>EF10_InventoryManager</code> as Startup Project. Keep your connection and real migration history.</p><div class="code-shell"><div class="code-head"><span>PMC · continuing route</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Get-Migration</code></pre></div><details><summary>Isolated checkpoint only: build and initialize</summary><div class="code-shell"><div class="code-head"><span>PMC · fresh database</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Add-Migration InitializeSession11Complete
 Script-Migration -From 0 -To InitializeSession11Complete -Output Baseline.sql
 Update-Database
@@ -252,14 +253,118 @@ Console.WriteLine(category.Items.Count); // 6</code></pre></div><p>Fixup connect
 
 Console.WriteLine(query.ToQueryString());
 var rows = await query.ToListAsync();</code></pre></div><p>Explain why the unused category remains and why no Include is required. Run the snippet in a separate method/context if needed.</p><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Need</th><th>Good starting choice</th></tr></thead><tbody><tr><td>Screen needs the graph initially</td><td>Eager</td></tr><tr><td>User chooses one item then views details</td><td>Explicit</td></tr><tr><td>Automatic access (if configured)</td><td>Lazy; watch hidden requests</td></tr><tr><td>Only counts or selected fields</td><td>Projection</td></tr></tbody></table></div></div><div class="card s2-card"><h2>Option 7 · independent genre coverage report</h2><p>The catalogue manager wants a report across the practice genres. Implement ReportAsync using projection, not a loop that requests data for each genre.</p><ol><li>Show one row per S12 genre: name, total linked S12 items, and number on sale.</li><li>Order by total count descending, then name. Include the unused genre, which has count zero.</li><li>List S12 titles without genre links separately. Distinguish the item with a category but no genre from an item with neither.</li><li>Show generated SQL for both result sets. Verify on the seed dataset; explain why summing genre counts can exceed the number of distinct items.</li></ol><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Acceptance check</th><th>Expected before changes</th></tr></thead><tbody><tr><td>Unused genre</td><td>0</td></tr><tr><td>Science Fiction</td><td>6 linked items</td></tr><tr><td>No genre titles</td><td>S12-F06 and S12-U01</td></tr><tr><td>Total practice associations</td><td>26 links; item count is 16</td></tr></tbody></table></div><p>Try the report using the explicit join navigations first, then explain how the skip navigation could shorten the query. Do not call Include simply to get counts. Do not delete or rebuild the schema.</p><p>Use <a href="downloads/Practice_Data.md" download>the practice data sheet</a> to verify the results.</p></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="6" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer></section>
-<section class="lesson" id="s6-panel-7" aria-labelledby="s6-title-7" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 08 / 08 · 6 MINUTES</span><h1 id="s6-title-7" tabindex="-1">Evidence and review</h1></div><div class="card s2-card"><h2>Evidence and reflection</h2><p>Submit your complete solution with the new migrations and source. Exclude bin, obj and .vs. Include screenshots of these experiments.</p><label class="check"><input type="checkbox" data-save="seed"><span>HasData generated InsertData; rich seed count is stable on the second Update-Database.</span></label><label class="check"><input type="checkbox" data-save="baseline"><span>Foreign key present but unloaded navigation shown in Option 2.</span></label><label class="check"><input type="checkbox" data-save="eager"><span>Eager SQL, optional relations and both genre navigation paths.</span></label><label class="check"><input type="checkbox" data-save="explicit"><span>Before/after explicit loading and actual SQL.</span></label><label class="check"><input type="checkbox" data-save="fixup"><span>Fixup count 1 and complete collection count 6.</span></label><label class="check"><input type="checkbox" data-save="report"><span>Independent genre report with zero-count genre and no-genre titles.</span></label><p>Discuss: why might loading a navigation make sense for a detail screen, but projection make more sense for a dashboard?</p></div><div class="card s2-card" id="sources"><h2>References and downloads</h2><ul>
+<section class="lesson" id="s6-panel-7" aria-labelledby="s6-title-7" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · STEP 08 / 08 · 6 MINUTES</span><h1 id="s6-title-7" tabindex="-1">Evidence and review</h1></div><div class="card s2-card"><h2>Evidence and reflection</h2><p>Submit your complete solution with the new migrations and source. Exclude bin, obj and .vs. Include screenshots of these experiments.</p><label class="check"><input type="checkbox" data-save="seed"><span>HasData generated InsertData; rich seed count is stable on the second Update-Database.</span></label><label class="check"><input type="checkbox" data-save="baseline"><span>Foreign key present but unloaded navigation shown in Option 2.</span></label><label class="check"><input type="checkbox" data-save="eager"><span>Eager SQL, optional relations and both genre navigation paths.</span></label><label class="check"><input type="checkbox" data-save="explicit"><span>Before/after explicit loading and actual SQL.</span></label><label class="check"><input type="checkbox" data-save="fixup"><span>Fixup count 1 and complete collection count 6.</span></label><label class="check"><input type="checkbox" data-save="report"><span>Independent genre report with zero-count genre and no-genre titles.</span></label><p>Discuss: why might loading a navigation make sense for a detail screen, but projection make more sense for a dashboard?</p><p>The core lab ends here. If time allows, continue to the optional <strong>Manage associations</strong> extension (15 minutes), then include its evidence separately.</p></div><div class="card s2-card" id="sources"><h2>References and downloads</h2><ul>
 <li><a href="https://learn.microsoft.com/ef/core/modeling/data-seeding" target="_blank" rel="noopener">Microsoft Learn · Data Seeding</a></li>
 <li><a href="https://learn.microsoft.com/ef/core/modeling/relationships/many-to-many" target="_blank" rel="noopener">Many-to-many / skip navigations</a></li>
 <li><a href="https://learn.microsoft.com/ef/core/querying/related-data" target="_blank" rel="noopener">Loading related data</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/eager" target="_blank" rel="noopener">Eager</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/explicit" target="_blank" rel="noopener">Explicit</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/lazy" target="_blank" rel="noopener">Lazy</a></li>
+<li><a href="https://learn.microsoft.com/ef/core/change-tracking/relationship-changes" target="_blank" rel="noopener">Changing foreign keys and navigations · association management</a></li>
+<li><a href="https://learn.microsoft.com/ef/core/saving/transactions" target="_blank" rel="noopener">Transactions · rollback protection</a></li>
 <li><a href="https://learn.microsoft.com/ef/core/performance/efficient-querying" target="_blank" rel="noopener">Efficient querying</a></li>
 <li>Gorman, <em>Practical Entity Framework Core 10</em>, Activity 5-1 (relationship mapping) and Activity 6-1 (related queries); <a href="https://github.com/Apress/Practical-Entity-Framework-Core-10" target="_blank" rel="noopener">example repository</a>.</li>
 <li><a href="downloads/START-HERE.md" download>Start here</a> · <a href="downloads/Loading_Quick_Reference.md" download>Quick reference</a> · <a href="downloads/evidence.md" download>Evidence checklist</a> · <a href="downloads/DB3_Session12_Loading_Related_Data_AR.pdf" download>Arabic reference PDF</a></li>
-</ul></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="7" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next disabled>Next</button></div></footer></section>
+</ul></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="7" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Optional extension</button></div></footer></section>
+<section class="lesson" id="s6-panel-8" aria-labelledby="s6-title-8" data-optional="true" hidden><div class="panel-head"><span class="section-kicker">SESSION 12 · OPTIONAL EXTENSION · 15 MINUTES</span><h1 id="s6-title-8" tabindex="-1">Manage associations</h1></div><div class="card s2-card"><h2>Add or remove a relationship without deleting the parent rows</h2><p>The catalogue manager wants to assign a genre to a title and later remove just that assignment. You already created the relationship in Session 11 and added direct skip navigations in Step 03. Now compare <strong>two ways to change the same relationship</strong>.</p><figure class="rel-figure"><figcaption>Both approaches affect the same ItemGenres row</figcaption><div class="rel-diagram"><div class="rel-node"><strong>Item</strong><span>S12-F06 · Moon</span><span>Keep the parent row</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>ItemGenre</strong><span>Insert one link</span><span>Delete that link</span></div><div class="rel-edge"><span>↔</span></div><div class="rel-node"><strong>Genre</strong><span>S12 - Unused genre</span><span>Keep the parent row</span></div></div></figure><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Action</th><th>Explicit join entity</th><th>Direct skip navigation</th></tr></thead><tbody><tr><td>Add association</td><td><code>db.ItemGenres.Add(link)</code></td><td><code>item.Genres.Add(genre)</code></td></tr><tr><td>Remove association</td><td><code>db.ItemGenres.Remove(link)</code></td><td><code>item.Genres.Remove(genre)</code></td></tr><tr><td>Required context</td><td>Tracked link or keys</td><td>Tracked parents; load Genres before editing</td></tr><tr><td>SQL effect after SaveChanges</td><td>INSERT or DELETE on ItemGenres</td><td>INSERT or DELETE on ItemGenres</td></tr></tbody></table></div><p>The composite key prevents a duplicate pair. The foreign keys protect the endpoints. The join entity still exists when you use the direct collection. Both paths use the configured SQL default for <code>AssignedAtUtc</code> in this model.</p></div><div class="card s2-card"><h2>Before you run the experiment</h2><ol><li>Complete Step 02 and Step 03; build successfully. Use a training database with the Session 12 seed data.</li><li>Run option 1 and note the baseline: 16 items, 8 genres, 26 practice links. The default test pair (Moon + Unused genre) has no initial link.</li><li>Use a new tracking context for each option. The temporary transaction protects the original dataset. <code>SaveChangesAsync()</code> sends real INSERT and DELETE commands, but <code>RollbackAsync()</code> does not commit them. Early returns or errors dispose the uncommitted transaction.</li></ol><p class="rel-aside"><strong>Safety:</strong> this is a rollback-protected training exercise, not a permanent edit. It accepts only Session 12 names/codes, checks whether both parent rows exist, and refuses a pair that already exists. A transaction is used as a safety boundary; transaction management is not the focus of this lesson. Verify temporary changes from the same Console context and final counts with option 1; another SQL Server session may not see uncommitted rows.</p></div><div class="card s2-card"><h2>Option 8 and option 9 · set up the comparison</h2><p>The updated Console starter and isolated checkpoint already contain the two menu options and a TODO method. If you downloaded the older Session 12 package and have already completed options 1–7, <strong>do not replace your Application.cs</strong>. Add only the following menu entries and switch cases, and add the method below to your existing class.</p><details><summary>Earlier starter only — add menu entries and cases</summary><div class="code-shell"><div class="code-head"><span>Application.cs · menu, before 0. Exit</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>8. Manage association — explicit join (extension)
+9. Manage association — skip navigation (extension)</code></pre></div><div class="code-shell"><div class="code-head"><span>Application.cs · switch, before default</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>case &quot;8&quot;: await ManageAssociationAsync(false); break;
+case &quot;9&quot;: await ManageAssociationAsync(true); break;</code></pre></div><div class="code-shell"><div class="code-head"><span>Application.cs · using directive, if missing</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>using EF10_InventoryModels;</code></pre></div><p>In the existing try/catch menu, add a DbUpdateException catch so a database rejection does not terminate the menu:</p><div class="code-shell"><div class="code-head"><span>Application.cs · catch, before SqlException</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>catch (DbUpdateException e)
+            {
+                Console.WriteLine($&quot;Database rejected the change: {e.Message}&quot;);
+            }</code></pre></div></details><p>Both menu options call the same guided method, but select a different navigation path. Option 8 works with <code>ItemGenre</code> directly. Option 9 works with <code>item.Genres</code>, loading the collection before changing it.</p><div class="code-shell"><div class="code-head"><span>Option 8 · explicit join: essential operations</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>db.ItemGenres.Add(new ItemGenre
+{
+    ItemId = item.Id, GenreId = genre.Id
+});
+await db.SaveChangesAsync();
+
+var link = await db.ItemGenres.FindAsync(item.Id, genre.Id);
+if (link is not null) db.ItemGenres.Remove(link);
+await db.SaveChangesAsync();</code></pre></div><div class="code-shell"><div class="code-head"><span>Option 9 · skip navigation: essential operations</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>await db.Entry(item).Collection(i =&gt; i.Genres).LoadAsync();
+item.Genres.Add(genre);
+await db.SaveChangesAsync();
+
+item.Genres.Remove(genre);
+await db.SaveChangesAsync();</code></pre></div><p>These two short snippets show only the key operations. Use the full guarded method below, rather than running the short snippets on their own.</p><details><summary>Guided implementation · replace ManageAssociationAsync TODO</summary><div class="code-shell"><div class="code-head"><span>Application.cs · complete guarded method</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>private async Task ManageAssociationAsync(bool viaSkipNavigation)
+{
+    Console.Write(&quot;Item code [S12-F06]: &quot;);
+    string code = (Console.ReadLine() ?? &quot;&quot;).Trim();
+    if (code.Length == 0) code = &quot;S12-F06&quot;;
+
+    Console.Write(&quot;Genre name [S12 - Unused genre]: &quot;);
+    string name = (Console.ReadLine() ?? &quot;&quot;).Trim();
+    if (name.Length == 0) name = &quot;S12 - Unused genre&quot;;
+
+    // Restrict this experiment to practice rows.
+    if (!code.StartsWith(&quot;S12-&quot;, StringComparison.OrdinalIgnoreCase)
+        || !name.StartsWith(&quot;S12 - &quot;, StringComparison.OrdinalIgnoreCase))
+    {
+        Console.WriteLine(&quot;Use Session 12 practice rows only.&quot;);
+        return;
+    }
+
+    await using var db = await factory.CreateDbContextAsync();
+    // Safety boundary: all SQL writes in this experiment are rolled back.
+    await using var transaction = await db.Database.BeginTransactionAsync();
+
+    var item = await db.Items.SingleOrDefaultAsync(i =&gt; i.CatalogCode == code);
+    var genre = await db.Genres.SingleOrDefaultAsync(g =&gt; g.Name == name);
+    if (item is null || genre is null)
+    {
+        Console.WriteLine(&quot;Item or genre not found. No changes.&quot;);
+        return;
+    }
+
+    var pair = db.ItemGenres.Where(l =&gt;
+        l.ItemId == item.Id &amp;&amp; l.GenreId == genre.Id);
+
+    if (await pair.AnyAsync())
+    {
+        Console.WriteLine(&quot;Association already exists. No changes.&quot;);
+        return; // Never remove a link that was present before this test.
+    }
+
+    // Both parents are tracked; choose ONE way to add the same relationship.
+    if (viaSkipNavigation)
+    {
+        await db.Entry(item).Collection(i =&gt; i.Genres).LoadAsync();
+        item.Genres.Add(genre);
+    }
+    else
+    {
+        db.ItemGenres.Add(new ItemGenre
+        {
+            ItemId = item.Id,
+            GenreId = genre.Id
+        });
+    }
+    await db.SaveChangesAsync(); // INSERT into ItemGenres
+
+    var inserted = await pair.AsNoTracking().SingleAsync();
+    Console.WriteLine($&quot;Added pair ({item.Id}, {genre.Id})&quot;);
+    Console.WriteLine($&quot;AssignedAtUtc: {inserted.AssignedAtUtc:O}&quot;);
+
+    // Remove only the association just added.
+    if (viaSkipNavigation)
+    {
+        item.Genres.Remove(genre);
+    }
+    else
+    {
+        var link = await db.ItemGenres.FindAsync(item.Id, genre.Id);
+        if (link is null) throw new InvalidOperationException(&quot;Link not found.&quot;);
+        db.ItemGenres.Remove(link);
+    }
+    await db.SaveChangesAsync(); // DELETE from ItemGenres
+
+    Console.WriteLine($&quot;Link still exists: {await pair.AnyAsync()}&quot;);
+    Console.WriteLine($&quot;Item still exists: {await db.Items.AnyAsync(i =&gt; i.Id == item.Id)}&quot;);
+    Console.WriteLine($&quot;Genre still exists: {await db.Genres.AnyAsync(g =&gt; g.Id == genre.Id)}&quot;);
+
+    await transaction.RollbackAsync();
+    Console.WriteLine(&quot;Practice transaction rolled back. Original data preserved.&quot;);
+}</code></pre></div></details><p>Build and run option 8; press Enter for both default values. Repeat with option 9. Keep lazy loading disabled. Compare the SQL logs (not just the final count).</p></div><div class="card s2-card"><h2>Test the valid, duplicate and missing-parent cases</h2><div class="table-wrap s2-table-wrap"><table class="s2-table"><thead><tr><th>Test</th><th>Input</th><th>Expected result</th></tr></thead><tbody><tr><td>Valid explicit join (8)</td><td>Default Moon + Unused genre</td><td>INSERT one link; display timestamp; DELETE the same link. Both parents remain.</td></tr><tr><td>Valid skip navigation (9)</td><td>Same default pair</td><td>EF creates and removes the join row through the direct collection.</td></tr><tr><td>Duplicate (8 or 9)</td><td>S12-F05 / S12 - Drama</td><td>Association already exists. No INSERT or DELETE.</td></tr><tr><td>Missing parent (8 or 9)</td><td>S12-NOT-FOUND / default genre</td><td>Item or genre not found. No changes.</td></tr></tbody></table></div><div class="code-shell"><div class="code-head"><span>Expected result (IDs and UTC time vary)</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Added pair (item ID, genre ID)
+AssignedAtUtc: [generated timestamp]
+Link still exists: False
+Item still exists: True
+Genre still exists: True
+Practice transaction rolled back. Original data preserved.</code></pre></div><p>Return to option 1. The original seed counts must match the baseline. On an unmodified seed dataset there are still 26 links. If your counts differ before the experiment, compare against your own original counts rather than assuming your database had exactly 26.</p><p>Look for <code>INSERT INTO [ItemGenres]</code> and <code>DELETE FROM [ItemGenres]</code> (command formatting may vary). Neither operation should delete an Item or Genre. Input checks are useful feedback, but the database constraints still protect the data if another operation changes it.</p></div><div class="card s2-card"><h2>Check your understanding and record evidence</h2><div class="s09-predict"><p><strong>Predict:</strong> after calling <code>item.Genres.Remove(genre)</code> and saving in a tracked context, what should EF delete?</p><div class="button-row"><button type="button" class="button s2-btn secondary" data-correct="false">The Genre row</button><button type="button" class="button s2-btn secondary" data-correct="true">Only the ItemGenre link</button><button type="button" class="button s2-btn secondary" data-correct="false">The Item row</button></div><p class="s09-feedback" role="status"></p></div><label class="check"><input type="checkbox" data-save="assoc_paths"><span>I compared both association paths and captured the INSERT and DELETE SQL from the actual SQL commands.</span></label><label class="check"><input type="checkbox" data-save="assoc_guard"><span>I tested an existing pair and a missing parent and confirmed that no rows were changed.</span></label><label class="check"><input type="checkbox" data-save="assoc_parents"><span>I verified that both parents remained and that the baseline link count is unchanged after rollback.</span></label><p><strong>Reflect:</strong> which approach would you choose if the association carried a user-entered rating or note in addition to its keys? Why is the explicit join entity useful for payload data?</p><p>Optional independent challenge: implement separate add/remove actions for user-selected pairs on an isolated database, checking parents and duplicates and asking for confirmation before deleting a selected link. Never delete a parent to remove an assignment.</p></div><footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="8" aria-pressed="false">✓ Mark extension complete</button><button class="button secondary s2-btn" data-next disabled>Next</button></div></footer></section>
 <p class="page-foot">TVET Interactive Codelab Studio · Database Management · Session 12</p>
             </main>
         </div>
